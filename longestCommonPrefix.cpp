@@ -1,14 +1,21 @@
-class Solution {
-public:
-    string longestCommonPrefix(vector<string>& strs) {
-        if (strs.empty()) return "";
-        string prefix = strs[0];
-        for (int i = 1; i < strs.size(); i++) {
-            while (strs[i].find(prefix) != 0) {
-                prefix = prefix.substr(0, prefix.size() - 1);
-                if (prefix.empty()) return "";
-            }
+char* longestCommonPrefix(char** strs, int strsSize) {
+    if (strsSize == 0) return "";
+
+    // Take first string as prefix
+    char* prefix = strs[0];
+    int prefixLen = strlen(prefix);
+
+    for (int i = 1; i < strsSize; i++) {
+        // While strs[i] does not start with prefix, shorten prefix
+        while (strncmp(strs[i], prefix, prefixLen) != 0) {
+            prefixLen--;
+            if (prefixLen == 0) return "";
         }
-        return prefix;
     }
-};
+
+    // Copy prefix of length prefixLen into new string
+    char* result = (char*)malloc(prefixLen + 1);
+    strncpy(result, prefix, prefixLen);
+    result[prefixLen] = '\0';
+    return result;
+}
