@@ -1,22 +1,21 @@
-class Solution {
-public:
-    int lengthOfLongestSubstring(string s) {
-        int last[256];
-        for (int i = 0; i < 256; i++) {
-            last[i] = -1;
+char* longestCommonPrefix(char** strs, int strsSize) {
+    if (strsSize == 0) return "";
+
+    // Take first string as prefix
+    char* prefix = strs[0];
+    int prefixLen = strlen(prefix);
+
+    for (int i = 1; i < strsSize; i++) {
+        // While strs[i] does not start with prefix, shorten prefix
+        while (strncmp(strs[i], prefix, prefixLen) != 0) {
+            prefixLen--;
+            if (prefixLen == 0) return "";
         }
-        int maxLen = 0;
-        int start = 0;
-        for (int i = 0; i < s.size(); i++) {
-            unsigned char c = s[i];
-            if (last[c] >= start) {
-                start = last[c] + 1;
-            }
-            last[c] = i;
-            if (i - start + 1 > maxLen) {
-                maxLen = i - start + 1;
-            }
-        }
-        return maxLen;
     }
-};
+
+    // Copy prefix of length prefixLen into new string
+    char* result = (char*)malloc(prefixLen + 1);
+    strncpy(result, prefix, prefixLen);
+    result[prefixLen] = '\0';
+    return result;
+}
